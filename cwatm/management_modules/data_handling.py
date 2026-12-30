@@ -2164,11 +2164,11 @@ def writenetcdf(netfile, prename, addname, varunits, inputmap, timeStamp, posCnt
             lon = nf1.createDimension('x', col)  # x 1000
             longitude = nf1.createVariable('x', 'f8', ('x',))
             for i in metadataNCDF['modflow_x']:
-                exec('%s="%s"' % ("longitude." + i, metadataNCDF['modflow_x'][i]))
+                longitude.setncattr(i, metadataNCDF['modflow_x'][i])
             lat = nf1.createDimension('y', row)  # x 950
             latitude = nf1.createVariable('y', 'f8', 'y')
             for i in metadataNCDF['modflow_y']:
-                exec('%s="%s"' % ("latitude." + i, metadataNCDF['modflow_y'][i]))
+                latitude.setncattr(i, metadataNCDF['modflow_y'][i])
             latitude.axis ="Y"
 
         else:
@@ -2179,13 +2179,13 @@ def writenetcdf(netfile, prename, addname, varunits, inputmap, timeStamp, posCnt
                 longitude = nf1.createVariable('x', 'f8', ('x',))
                 latlon = False
                 for i in metadataNCDF['x']:
-                    exec('%s="%s"' % ("longitude." + i, metadataNCDF['x'][i]))
+                    longitude.setncattr(i, metadataNCDF['x'][i])
                 longitude.axis = "X"
             if 'y' in list(metadataNCDF.keys()):
                 lat = nf1.createDimension('y', row)  # x 950
                 latitude = nf1.createVariable('y', 'f8', 'y')
                 for i in metadataNCDF['y']:
-                    exec('%s="%s"' % ("latitude." + i, metadataNCDF['y'][i]))
+                    latitude.setncattr(i, metadataNCDF['y'][i])
                 latitude.axis = "Y"
             # SHMI meteorogist have a capital X and Y
             if 'X' in list(metadataNCDF.keys()):
@@ -2193,26 +2193,26 @@ def writenetcdf(netfile, prename, addname, varunits, inputmap, timeStamp, posCnt
                 longitude = nf1.createVariable('x', 'f8', ('x',))
                 latlon = False
                 for i in metadataNCDF['X']:
-                    exec('%s="%s"' % ("longitude." + i, metadataNCDF['X'][i]))
+                    longitude.setncattr(i, metadataNCDF['X'][i])
                 longitude.axis = "X"
             if 'Y' in list(metadataNCDF.keys()):
                 lat = nf1.createDimension('y', row)  # x 950
                 latitude = nf1.createVariable('y', 'f8', 'y')
                 for i in metadataNCDF['Y']:
-                    exec('%s="%s"' % ("latitude." + i, metadataNCDF['Y'][i]))
+                    latitude.setncattr(i, metadataNCDF['Y'][i])
                 latitude.axis = "Y"
             if latlon:
                 if 'lon' in list(metadataNCDF.keys()):
                     lon = nf1.createDimension('lon', col)
                     longitude = nf1.createVariable('lon', 'f8', ('lon',))
                     for i in metadataNCDF['lon']:
-                        exec('%s="%s"' % ("longitude." + i, metadataNCDF['lon'][i]))
+                        longitude.setncattr(i, metadataNCDF['lon'][i])
                     longitude.axis = "X"
                 if 'lat' in list(metadataNCDF.keys()):
                     lat = nf1.createDimension('lat', row)  # x 950
                     latitude = nf1.createVariable('lat', 'f8', 'lat')
                     for i in metadataNCDF['lat']:
-                        exec('%s="%s"' % ("latitude." + i, metadataNCDF['lat'][i]))
+                        latitude.setncattr(i, metadataNCDF['lat'][i])
                     latitude.axis = "Y"
 
         # projection -> replace by crs  as in cf1.13
@@ -2457,44 +2457,44 @@ def writeIniNetcdf(netfile,varlist, inputlist):
         lon = nf1.createDimension('x', col)  # x 1000
         longitude = nf1.createVariable('x', 'f8', ('x',))
         for i in metadataNCDF['x']:
-            exec('%s="%s"' % ("longitude." + i, metadataNCDF['x'][i]))
+            longitude.setncattr(i, metadataNCDF['x'][i])
     if 'y' in list(metadataNCDF.keys()):
         lat = nf1.createDimension('y', row)  # x 950
         latitude = nf1.createVariable('y', 'f8', 'y')
         for i in metadataNCDF['y']:
-            exec('%s="%s"' % ("latitude." + i, metadataNCDF['y'][i]))
+            latitude.setncattr(i, metadataNCDF['y'][i])
     if 'X' in list(metadataNCDF.keys()):
         latlon = False
         lon = nf1.createDimension('x', col)  # x 1000
         longitude = nf1.createVariable('x', 'f8', ('x',))
         for i in metadataNCDF['X']:
-            exec('%s="%s"' % ("longitude." + i, metadataNCDF['X'][i]))
+            longitude.setncattr(i, metadataNCDF['X'][i])
     if 'Y' in list(metadataNCDF.keys()):
         lat = nf1.createDimension('y', row)  # x 950
         latitude = nf1.createVariable('y', 'f8', 'y')
         for i in metadataNCDF['Y']:
-            exec('%s="%s"' % ("latitude." + i, metadataNCDF['Y'][i]))
+            latitude.setncattr(i, metadataNCDF['Y'][i])
     if latlon:
         if 'lon' in list(metadataNCDF.keys()):
             lon = nf1.createDimension('lon', col)
             longitude = nf1.createVariable('lon', 'f8', ('lon',), fill_value=1e20)
             for i in metadataNCDF['lon']:
-                exec('%s="%s"' % ("longitude." + i, metadataNCDF['lon'][i]))
+                longitude.setncattr(i, metadataNCDF['lon'][i])
         if 'lat' in list(metadataNCDF.keys()):
             lat = nf1.createDimension('lat', row)  # x 950
             latitude = nf1.createVariable('lat', 'f8', 'lat', fill_value=1e20)
             for i in metadataNCDF['lat']:
-                exec('%s="%s"' % ("latitude." + i, metadataNCDF['lat'][i]))
+                latitude.setncattr(i, metadataNCDF['lat'][i])
 
     # projection
     if 'laea' in list(metadataNCDF.keys()):
         proj = nf1.createVariable('laea', 'i4')
         for i in metadataNCDF['laea']:
-            exec('%s="%s"' % ("proj." + i, metadataNCDF['laea'][i]))
+            proj.setncattr(i, metadataNCDF['laea'][i])
     if 'lambert_azimuthal_equal_area' in list(metadataNCDF.keys()):
         proj = nf1.createVariable('lambert_azimuthal_equal_area', 'i4')
         for i in metadataNCDF['lambert_azimuthal_equal_area']:
-            exec('%s="%s"' % ("proj." + i, metadataNCDF['lambert_azimuthal_equal_area'][i]))
+            proj.setncattr(i, metadataNCDF['lambert_azimuthal_equal_area'][i])
 
     # Fill variables
     cell = maskmapAttr['cell']
